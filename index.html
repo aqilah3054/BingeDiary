@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BingeDiary | Every episode, a memory.</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#111014">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html">Binge<span>Diary.</span></a>
+    <nav aria-label="Main navigation">
+      <button id="discover-tab" aria-pressed="true">Discover</button>
+      <button id="watchlist-tab" aria-pressed="false">My Watchlist <span id="saved-count">0</span></button>
+      <button id="diary-tab" aria-pressed="false">My Diary <span id="diary-count">0</span></button>
+      <button id="statistics-tab" aria-pressed="false">My Statistics</button>
+      <button id="theme-toggle" type="button" aria-pressed="false">Light mode</button>
+    </nav>
+  </header>
+  <main>
+    <section id="hero" class="hero">
+      <p class="eyebrow">YOUR PERSONAL ENTERTAINMENT SPACE</p>
+      <h1>Every episode, <span>a memory.</span></h1>
+      <p>Discover your next favourite series and keep all your stories in one place.</p>
+      <form id="search-form">
+        <input id="search-input" type="search" aria-label="Search TV shows" placeholder="Search for a TV series…">
+        <button class="primary" type="submit">Search</button>
+        <button id="reset-btn" type="button">Show all</button>
+      </form>
+    </section>
+    <section id="featured" class="featured" aria-label="Featured show" hidden></section>
+    <section id="quick-stats" class="stats" aria-label="Watchlist statistics">
+      <div><strong id="planned-count">0</strong><span>Plan to watch</span></div>
+      <div><strong id="watching-count">0</strong><span>Watching</span></div>
+      <div><strong id="completed-count">0</strong><span>Completed</span></div>
+    </section>
+    <section id="analytics" class="analytics" hidden aria-labelledby="analytics-title">
+      <div class="analytics-heading"><div><p class="eyebrow">YOUR WATCHING JOURNEY</p><h2 id="analytics-title">My Binge Statistics</h2><p>Every episode adds up. Explore your personal viewing habits.</p></div><button id="analytics-watchlist" type="button">My Watchlist</button></div>
+      <div id="analytics-content"></div>
+    </section>
+    <section id="recommendation" class="recommendation" aria-labelledby="recommendation-title" hidden>
+      <div class="recommendation-heading"><div><p class="eyebrow">DISCOVER SOMETHING NEW</p><h2 id="recommendation-title">Surprise Me</h2><p>Not sure what to watch? Pick an unsaved show from your loaded catalogue.</p></div><button id="surprise-btn" class="primary" type="button">🎲 Surprise me</button></div>
+      <div id="recommendation-result" aria-live="polite"></div>
+    </section>
+    <section id="catalogue-section">
+      <div class="toolbar">
+        <h2 id="section-title">Discover shows</h2>
+        <div id="discovery-categories" class="discovery-categories">
+          <p class="eyebrow">EXPLORE BY COLLECTION</p>
+          <div id="category-list" class="category-list" role="group" aria-label="Discovery collections"></div>
+          <div class="collection-info"><p id="collection-message" role="status" aria-live="polite"></p><button id="retry-collection" type="button" hidden>Retry collection</button></div>
+        </div>
+        <div id="discovery-filters" class="filters">
+          <label>Genre <select id="genre-filter"><option value="">All genres</option></select></label>
+          <label>Language <select id="language-filter"><option value="">All languages</option></select></label>
+          <label>Rating <select id="rating-filter"><option value="">Any rating</option><option value="7">7+</option><option value="8">8+</option><option value="9">9+</option></select></label>
+          <label>Sort <select id="sort-filter"><option value="default">Default order</option><option value="rating">Highest rated</option><option value="year">Newest first</option><option value="name">Title A–Z</option></select></label>
+          <label id="status-filter-label" hidden>Status <select id="status-filter"><option value="">All statuses</option></select></label>
+          <button id="clear-filters" type="button">Clear filters</button>
+        </div>
+      </div>
+      <div id="diary-tools" class="diary-tools" hidden>
+        <p>Every story has a place here. Add entries from My Watchlist, then revisit your ratings, progress and memories.</p>
+        <label>Find an entry <input id="diary-search" type="search" placeholder="Search your diary…"></label>
+        <label>Sort <select id="diary-sort"><option value="updated">Recently updated</option><option value="rating">Personal rating</option><option value="name">Title A–Z</option></select></label>
+        <button id="diary-watchlist" type="button">Go to My Watchlist</button>
+      </div>
+      <p id="status-message" role="status" aria-live="polite"></p>
+      <p id="storage-message" role="status"></p>
+      <div id="results-grid" class="grid"></div>
+      <div class="more-area"><button id="load-more" type="button" hidden>Load more shows</button></div>
+    </section>
+    <p id="analytics-storage-message" role="status" hidden></p>
+  </main>
+  <dialog id="show-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top"><span class="eyebrow">SHOW DETAILS</span><button id="close-dialog" type="button" aria-label="Close details">✕</button></div>
+    <h2 id="detail-title"></h2>
+    <div id="detail-body" aria-live="polite"></div>
+  </dialog>
+  <dialog id="journal-dialog" aria-labelledby="journal-title">
+    <div class="dialog-top"><span class="eyebrow">YOUR PERSONAL DIARY</span><button id="close-journal" type="button" aria-label="Close diary editor">✕</button></div>
+    <h2 id="journal-title">Edit diary</h2>
+    <p id="journal-show-info"></p>
+    <form id="journal-form" class="journal-form">
+      <div class="journal-fields">
+        <label>Watching status<select id="journal-status" required></select></label>
+        <label>Personal rating (out of 10)<select id="journal-rating"><option value="">Not rated yet</option></select></label>
+        <label>Episodes watched<input id="journal-watched" type="number" min="0" max="100000" step="1" required value="0"></label>
+        <label>Total episodes (optional)<input id="journal-total" type="number" min="1" max="100000" step="1" placeholder="Unknown"></label>
+      </div>
+      <div class="episode-box"><div><strong>TVmaze episode information</strong><p id="episode-info" role="status">Look up listed regular episodes, or enter a total manually.</p></div><button id="fetch-episodes" type="button">Look up episodes</button><button id="use-episodes" type="button" hidden>Use listed count</button></div>
+      <div class="journal-progress"><div><span>Episode progress</span><strong id="journal-progress-text">0 watched</strong></div><progress id="journal-progress-bar" aria-label="Episode progress" max="100" value="0" hidden></progress></div>
+      <div class="journal-fields"><label>Date started<input id="journal-start" type="date"></label><label>Date completed<input id="journal-finish" type="date"></label></div>
+      <label>Personal review<textarea id="journal-review" rows="4" maxlength="2000" placeholder="What did you think of this show?"></textarea></label>
+      <label>Personal notes<textarea id="journal-notes" rows="3" maxlength="2000" placeholder="Favourite moments, quotes, or thoughts…"></textarea></label>
+      <p id="journal-error" class="error" role="alert"></p>
+      <div class="actions journal-actions"><button class="primary" type="submit">Save diary entry</button><button id="cancel-journal" type="button">Cancel</button></div>
+    </form>
+  </dialog>
+  <footer>TV show data provided by <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA</a> · BingeDiary is not a streaming service.</footer>
+</body>
+</html>
